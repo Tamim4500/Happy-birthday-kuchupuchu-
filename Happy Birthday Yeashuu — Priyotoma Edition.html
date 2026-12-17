@@ -1,0 +1,1493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Yeashuu — Priyotoma Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Design tokens for dark-rose velvet & gold birthday theme */
+    :root {
+      --bg-night: #0b0409;
+      --bg-velvet: #1d0916;
+      --card-glass: rgba(31, 10, 23, 0.8);
+      --rose: #ff477e;
+      --rose-deep: #c9184a;
+      --rose-glow: rgba(255, 71, 126, 0.48);
+      --gold: #ffd166;
+      --gold-soft: rgba(255, 209, 102, 0.28);
+      --blush: #ffe5ec;
+      --text-main: #fff8fa;
+      --text-sub: #ebb8c7;
+      --border-soft: rgba(255, 148, 180, 0.3);
+      --shadow-card: 0 24px 64px rgba(0, 0, 0, 0.7);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: radial-gradient(circle at 18% 12%, #360c24 0%, #14050f 46%, var(--bg-night) 100%);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    .font-royal {
+      font-family: 'Cinzel Decorative', 'Cormorant Garamond', serif;
+    }
+
+    .font-poetry {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Ambient floating glowing orbs */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(38px);
+      opacity: 0.28;
+      animation: orbFloat 15s ease-in-out infinite alternate;
+    }
+
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(34px, -28px) scale(1.14); }
+      100% { transform: translate(-24px, 22px) scale(0.94); }
+    }
+
+    /* Rising hearts and sparkles */
+    .sky-heart {
+      position: fixed;
+      bottom: -45px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0;
+      animation: riseHeart linear forwards;
+      filter: drop-shadow(0 0 10px rgba(255, 71, 126, 0.55));
+    }
+
+    @keyframes riseHeart {
+      0% { transform: translateY(0) translateX(0) rotate(0deg) scale(0.65); opacity: 0; }
+      15% { opacity: 0.92; }
+      50% { transform: translateY(-50vh) translateX(20px) rotate(14deg) scale(1.06); }
+      88% { opacity: 0.72; }
+      100% { transform: translateY(-112vh) translateX(-18px) rotate(-12deg) scale(0.9); opacity: 0; }
+    }
+
+    /* Sticky Top Navigation & Music Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 70;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(14, 5, 11, 0.85);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 0.94rem;
+      letter-spacing: 0.05em;
+      color: var(--gold);
+    }
+
+    .live-beacon {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--rose);
+      box-shadow: 0 0 14px var(--rose);
+      animation: beaconPulse 1.7s infinite;
+    }
+
+    @keyframes beaconPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.6; }
+    }
+
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .now-playing-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: var(--blush);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 229, 236, 0.18);
+    }
+
+    .sound-wave {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 13px;
+    }
+
+    .sound-wave span {
+      width: 3px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--gold);
+    }
+
+    .sound-wave.active span:nth-child(1) { animation: waveAnim 0.65s infinite ease-in-out; }
+    .sound-wave.active span:nth-child(2) { animation: waveAnim 0.48s infinite ease-in-out 0.12s; }
+    .sound-wave.active span:nth-child(3) { animation: waveAnim 0.78s infinite ease-in-out 0.24s; }
+
+    @keyframes waveAnim {
+      0%, 100% { height: 3px; }
+      50% { height: 13px; }
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-soft);
+      background: linear-gradient(135deg, rgba(255, 71, 126, 0.22), rgba(255, 209, 102, 0.14));
+      color: var(--text-main);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px var(--rose-glow);
+      background: linear-gradient(135deg, rgba(255, 71, 126, 0.38), rgba(255, 209, 102, 0.24));
+    }
+
+    .btn.cta {
+      background: linear-gradient(135deg, #ff477e, #c9184a);
+      border-color: rgba(255, 229, 236, 0.45);
+      box-shadow: 0 8px 26px rgba(255, 71, 126, 0.4);
+    }
+
+    /* Main Page Wrapper */
+    .wrapper {
+      position: relative;
+      z-index: 2;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 36px 20px 96px;
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      text-align: center;
+      padding: 54px 26px 60px;
+      border-radius: 34px;
+      background: linear-gradient(160deg, rgba(255, 71, 126, 0.16) 0%, rgba(28, 9, 20, 0.85) 55%, rgba(255, 209, 102, 0.1) 100%);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      width: 480px;
+      height: 480px;
+      background: radial-gradient(circle, rgba(255, 71, 126, 0.26), transparent 72%);
+      top: -160px;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .bday-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(255, 209, 102, 0.12);
+      border: 1px solid var(--gold-soft);
+      margin-bottom: 18px;
+      animation: softBounce 3s ease-in-out infinite;
+    }
+
+    @keyframes softBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .hero-heading {
+      font-size: clamp(2.1rem, 5.5vw, 4.15rem);
+      line-height: 1.14;
+      font-weight: 900;
+      background: linear-gradient(135deg, #ffffff 0%, #ffe5ec 46%, #ffd166 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 16px;
+    }
+
+    .hero-copy {
+      max-width: 750px;
+      margin: 0 auto 28px;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--text-sub);
+    }
+
+    .hero-btns {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Section Headers */
+    .bday-section {
+      margin-top: 72px;
+    }
+
+    .section-top {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .section-eyebrow {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 6px;
+    }
+
+    .section-heading {
+      font-size: clamp(1.68rem, 3.6vw, 2.55rem);
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .section-subtitle {
+      max-width: 660px;
+      margin: 8px auto 0;
+      color: var(--text-sub);
+      font-size: 0.98rem;
+    }
+
+    /* Interactive Birthday Cake */
+    .cake-card {
+      border-radius: 30px;
+      background: var(--card-glass);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-card);
+      padding: 36px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cake-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 12px auto 22px;
+      min-height: 225px;
+      cursor: pointer;
+    }
+
+    .candles-row {
+      display: flex;
+      gap: 24px;
+      margin-bottom: -4px;
+      z-index: 3;
+    }
+
+    .candle {
+      width: 12px;
+      height: 40px;
+      border-radius: 6px 6px 2px 2px;
+      background: repeating-linear-gradient(45deg, #ffd166, #ffd166 5px, #ff477e 5px, #ff477e 10px);
+      position: relative;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .flame {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 13px;
+      height: 20px;
+      border-radius: 50% 50% 35% 35%;
+      background: radial-gradient(circle at 40% 70%, #ff477e, #ffd166 55%, #ffffff 95%);
+      box-shadow: 0 0 18px #ffd166, 0 0 28px #ff477e;
+      transform-origin: bottom center;
+      animation: flameFlicker 0.35s infinite alternate;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .candle.blown .flame {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.1);
+      animation: none;
+    }
+
+    @keyframes flameFlicker {
+      0% { transform: translateX(-50%) rotate(-5deg) scale(1); }
+      100% { transform: translateX(-50%) rotate(5deg) scale(1.12); }
+    }
+
+    .cake-tier-top {
+      width: 170px;
+      height: 54px;
+      border-radius: 18px 18px 8px 8px;
+      background: linear-gradient(135deg, #ff758f, #ff477e);
+      border: 2px solid rgba(255, 229, 236, 0.35);
+      box-shadow: inset 0 -6px 12px rgba(0, 0, 0, 0.22);
+      position: relative;
+      z-index: 2;
+    }
+
+    .cake-tier-bottom {
+      width: 230px;
+      height: 70px;
+      margin-top: -4px;
+      border-radius: 14px 14px 22px 22px;
+      background: linear-gradient(135deg, #c9184a, #800f2f);
+      border: 2px solid rgba(255, 209, 102, 0.35);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 0.88rem;
+    }
+
+    .cake-plate {
+      width: 270px;
+      height: 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255, 209, 102, 0.2), rgba(255, 255, 255, 0.65), rgba(255, 209, 102, 0.2));
+      margin-top: 4px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+    }
+
+    .wish-banner-msg {
+      margin-top: 14px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--gold);
+      min-height: 30px;
+    }
+
+    /* Balloon Burst Stage (Y-E-A-S-H) */
+    .balloon-arena {
+      border-radius: 30px;
+      background: var(--card-glass);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-card);
+      padding: 32px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .arena-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .balloon-counter {
+      font-weight: 700;
+      color: var(--gold);
+      font-size: 0.96rem;
+    }
+
+    .balloon-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 20px;
+      align-items: end;
+      justify-items: center;
+      min-height: 290px;
+      padding: 16px 8px 8px;
+    }
+
+    .b-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      min-height: 255px;
+      width: 100%;
+      position: relative;
+    }
+
+    .b-trigger {
+      appearance: none;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: balloonSway 3.3s ease-in-out infinite;
+      transition: transform 0.25s ease, opacity 0.2s ease;
+    }
+
+    .b-slot:nth-child(2) .b-trigger { animation-delay: -0.6s; }
+    .b-slot:nth-child(3) .b-trigger { animation-delay: -1.2s; }
+    .b-slot:nth-child(4) .b-trigger { animation-delay: -1.8s; }
+    .b-slot:nth-child(5) .b-trigger { animation-delay: -2.4s; }
+
+    @keyframes balloonSway {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-14px) rotate(2.5deg); }
+    }
+
+    .b-trigger:hover {
+      transform: scale(1.07) translateY(-6px);
+    }
+
+    .b-shell {
+      width: 108px;
+      height: 128px;
+      border-radius: 50% 50% 46% 46% / 55% 55% 42% 42%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset -12px -14px 24px rgba(0, 0, 0, 0.28), inset 10px 12px 20px rgba(255, 255, 255, 0.36), 0 14px 28px rgba(0, 0, 0, 0.42);
+    }
+
+    .b-shell::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 10px;
+      background: inherit;
+      clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+    }
+
+    .b-gloss {
+      position: absolute;
+      top: 18px;
+      left: 22px;
+      width: 22px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.42);
+      transform: rotate(-25deg);
+    }
+
+    .b-tag {
+      position: relative;
+      z-index: 2;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #fff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .b-cord {
+      width: 2px;
+      height: 68px;
+      background: linear-gradient(to bottom, rgba(255, 229, 236, 0.78), rgba(255, 229, 236, 0.14));
+    }
+
+    .b-revealed {
+      width: 100%;
+      max-width: 178px;
+      min-height: 168px;
+      border-radius: 20px;
+      background: linear-gradient(155deg, rgba(255, 71, 126, 0.22), rgba(255, 209, 102, 0.13));
+      border: 1px solid rgba(255, 209, 102, 0.45);
+      padding: 16px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      animation: popCardIn 0.45s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+    }
+
+    @keyframes popCardIn {
+      0% { transform: scale(0.35); opacity: 0; }
+      75% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .rev-char {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .rev-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .rev-sub {
+      font-size: 0.78rem;
+      color: var(--blush);
+    }
+
+    .pop-spark {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: sparkBurst 0.75s ease-out forwards;
+    }
+
+    @keyframes sparkBurst {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; }
+    }
+
+    /* Rising Alphabet Stage (A - Z) */
+    .alpha-card {
+      border-radius: 30px;
+      background: var(--card-glass);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-card);
+      padding: 32px 24px;
+    }
+
+    .alpha-keys {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .key-btn {
+      appearance: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 194, 212, 0.25);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .key-btn:hover, .key-btn.selected {
+      background: linear-gradient(135deg, var(--rose), var(--gold));
+      color: #19060f;
+      transform: translateY(-3px) scale(1.06);
+      box-shadow: 0 8px 18px rgba(255, 71, 126, 0.4);
+    }
+
+    .rise-display {
+      min-height: 220px;
+      border-radius: 22px;
+      background: radial-gradient(circle at center, rgba(255, 71, 126, 0.15), rgba(10, 3, 7, 0.74));
+      border: 1px dashed rgba(255, 209, 102, 0.36);
+      padding: 26px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .rise-big-letter {
+      font-size: clamp(3.4rem, 8vw, 5.6rem);
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(180deg, #fff3b0 0%, #ff477e 65%, #b5179e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: letterAscend 0.65s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+      filter: drop-shadow(0 12px 24px rgba(255, 71, 126, 0.45));
+    }
+
+    @keyframes letterAscend {
+      0% { transform: translateY(72px) scale(0.45) rotate(-8deg); opacity: 0; }
+      65% { transform: translateY(-8px) scale(1.08) rotate(2deg); opacity: 1; }
+      100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .rise-word {
+      margin-top: 10px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--gold);
+      animation: textRise 0.55s ease forwards;
+    }
+
+    .rise-line {
+      margin-top: 6px;
+      max-width: 580px;
+      color: var(--blush);
+      font-size: 1.02rem;
+      animation: textRise 0.7s ease forwards;
+    }
+
+    @keyframes textRise {
+      0% { transform: translateY(16px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Yeashuu Birthday Chapter Cards */
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 26px;
+    }
+
+    .story-card {
+      border-radius: 26px;
+      background: var(--card-glass);
+      border: 1px solid var(--border-soft);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .story-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(255, 209, 102, 0.55);
+      box-shadow: 0 28px 64px rgba(255, 71, 126, 0.24);
+    }
+
+    .card-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #1a0912;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .story-card:hover .card-media img {
+      transform: scale(1.06);
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(14, 5, 10, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 229, 236, 0.25);
+      color: var(--gold);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+    }
+
+    .card-content {
+      padding: 20px 22px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-heading {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .card-desc {
+      color: var(--text-sub);
+      font-size: 0.94rem;
+      margin-bottom: 14px;
+    }
+
+    .card-lyric {
+      font-style: italic;
+      color: var(--blush);
+      font-size: 1.02rem;
+      border-left: 3px solid var(--rose);
+      padding-left: 12px;
+    }
+
+    /* Birthday Letter + Priyotoma Music Video */
+    .letter-song-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 26px;
+    }
+
+    @media (max-width: 860px) {
+      .letter-song-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .glass-box {
+      border-radius: 26px;
+      background: var(--card-glass);
+      border: 1px solid var(--border-soft);
+      padding: 28px 26px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .bday-letter p {
+      margin-bottom: 14px;
+      color: var(--blush);
+      font-size: 1.02rem;
+    }
+
+    .sign-off {
+      margin-top: 18px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .video-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      background: #090206;
+      margin-bottom: 14px;
+    }
+
+    .video-box iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .audio-tip {
+      font-size: 0.86rem;
+      color: var(--text-sub);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Birthday Wish Generator */
+    .wish-generator {
+      margin-top: 64px;
+      text-align: center;
+      padding: 38px 24px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, rgba(255, 71, 126, 0.22), rgba(255, 209, 102, 0.14));
+      border: 1px solid rgba(255, 209, 102, 0.45);
+      box-shadow: var(--shadow-card);
+    }
+
+    .wish-result {
+      margin-top: 18px;
+      font-size: clamp(1.12rem, 2.4vw, 1.45rem);
+      font-weight: 800;
+      color: #fff;
+      min-height: 36px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient glowing orbs -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="glow-orb" style="width: 360px; height: 360px; background: #ff477e; top: 8%; left: -6%;"></div>
+    <div class="glow-orb" style="width: 400px; height: 400px; background: #ffd166; top: 44%; right: -8%; animation-delay: -5s;"></div>
+    <div class="glow-orb" style="width: 320px; height: 320px; background: #c9184a; bottom: 6%; left: 20%; animation-delay: -9s;"></div>
+  </div>
+
+  <!-- Sticky Top Bar -->
+  <header class="topbar">
+    <div class="brand-status">
+      <span class="live-beacon"></span>
+      <span>HAPPY BIRTHDAY YEASHUU • PRIYOTOMA</span>
+    </div>
+
+    <div class="controls-group">
+      <div class="now-playing-chip">
+        <div id="waveBars" class="sound-wave" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <span id="trackLabel">Priyotoma — Arfin Rumey &amp; Porshi</span>
+      </div>
+      <button id="audioToggleBtn" class="btn cta" type="button" onclick="unmuteAndPlay()">
+        <span id="audioIcon">🔊</span>
+        <span id="audioText">Unmute &amp; Play Song</span>
+      </button>
+      <button class="btn" type="button" onclick="celebrateYeashuu()">
+        <span>🎉</span>
+        <span>Celebrate Yeashuu</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="wrapper">
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+      <div class="bday-pill">🎂 Happy Birthday To My Priyotoma Wifey Yeashuu</div>
+      <h1 class="hero-heading font-royal">Happy Birthday, Yeashuu</h1>
+      <p class="hero-copy">
+        Happy Birthday to my beloved Priyotoma wifey Yeashuu — the girl who lights up my sky like a full moon. Blow out the birthday candles, pop the balloons spelling <strong>Y-E-A-S-H</strong>, watch alphabets rise for Yeashuu, and enjoy our song <strong>Priyotoma</strong>.
+      </p>
+      <div class="hero-btns">
+        <button class="btn cta" type="button" onclick="startForYeashuu()">
+          <span>🎶</span>
+          <span>Start For Yeashuu &amp; Play Song</span>
+        </button>
+        <a class="btn" href="#cake-section">🎂 Birthday Cake</a>
+        <a class="btn" href="#balloon-section">🎈 Pop Balloons</a>
+        <a class="btn" href="#alphabet-section">🔤 Rising Alphabets</a>
+        <a class="btn" href="#memories-section">💖 Yeashuu Chapters</a>
+      </div>
+    </section>
+
+    <!-- 1. Interactive Birthday Cake Section -->
+    <section id="cake-section" class="bday-section">
+      <div class="section-top">
+        <span class="section-eyebrow">Make a Birthday Wish</span>
+        <h2 class="section-heading">Blow Out The Candles For Yeashuu</h2>
+        <p class="section-subtitle">
+          Tap the birthday cake or click below to blow out all three candle flames with a special wish for Yeashuu.
+        </p>
+      </div>
+
+      <div class="cake-card">
+        <div class="cake-visual" onclick="blowCandles()" title="Tap to blow candles for Yeashuu">
+          <div class="candles-row" id="candlesRow">
+            <div class="candle"><span class="flame"></span></div>
+            <div class="candle"><span class="flame"></span></div>
+            <div class="candle"><span class="flame"></span></div>
+          </div>
+          <div class="cake-tier-top"></div>
+          <div class="cake-tier-bottom">HAPPY BIRTHDAY YEASHUU</div>
+          <div class="cake-plate"></div>
+        </div>
+
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <button class="btn cta" type="button" onclick="blowCandles()">
+            <span>🕯️</span>
+            <span>Make A Wish &amp; Blow Candles</span>
+          </button>
+          <button class="btn" type="button" onclick="relightCandles()">
+            <span>🔥</span>
+            <span>Light Candles Again</span>
+          </button>
+        </div>
+
+        <div id="wishBannerMsg" class="wish-banner-msg">
+          May every dream in Yeashuu's heart bloom into reality today and always! ✨
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Interactive Balloon Pop Section (Y-E-A-S-H) -->
+    <section id="balloon-section" class="bday-section">
+      <div class="section-top">
+        <span class="section-eyebrow">Balloon Pop Celebration</span>
+        <h2 class="section-heading">Pop Balloons Spelling Y-E-A-S-H</h2>
+        <p class="section-subtitle">
+          Click any balloon to burst it with confetti sparks and reveal a birthday card dedicated to Yeashuu.
+        </p>
+      </div>
+
+      <div class="balloon-arena">
+        <div class="arena-bar">
+          <div class="balloon-counter" id="balloonCounter">Balloons Popped: 0 / 5</div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn" type="button" onclick="popNextOne()">💥 Pop Next Balloon</button>
+            <button class="btn" type="button" onclick="inflateAll()">🎈 Inflate All</button>
+          </div>
+        </div>
+        <div id="balloonRow" class="balloon-row"></div>
+      </div>
+    </section>
+
+    <!-- 3. Rising Alphabet Section (A - Z + Rise "Y E A S H U U") -->
+    <section id="alphabet-section" class="bday-section">
+      <div class="section-top">
+        <span class="section-eyebrow">Rising Alphabet Animation</span>
+        <h2 class="section-heading">Watch Alphabets Rise For Yeashuu</h2>
+        <p class="section-subtitle">
+          Tap any letter from A to Z, start Auto Rise Alphabets, or spell <strong>Y E A S H U U</strong> with ascending birthday messages.
+        </p>
+      </div>
+
+      <div class="alpha-card">
+        <div id="alphaKeys" class="alpha-keys"></div>
+
+        <div id="riseDisplay" class="rise-display">
+          <div class="rise-big-letter">Y</div>
+          <div class="rise-word">Y — Yeashuu, My Forever Priyotoma</div>
+          <div class="rise-line">
+            Happy Birthday Yeashuu! You bring warmth, grace, and endless love into every single day.
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:center; gap:12px; margin-top:20px; flex-wrap:wrap;">
+          <button class="btn cta" type="button" onclick="toggleAutoRise()">
+            <span>✨</span>
+            <span id="autoRiseLabel">Auto Rise Alphabets</span>
+          </button>
+          <button class="btn" type="button" onclick="riseYeashuuLetters()">
+            <span>💌</span>
+            <span>Rise "Y E A S H U U"</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Three Yeashuu Birthday Chapter Cards -->
+    <section id="memories-section" class="bday-section">
+      <div class="section-top">
+        <span class="section-eyebrow">Yeashuu Birthday Chapters</span>
+        <h2 class="section-heading">Every Frame Shines For Yeashuu</h2>
+        <p class="section-subtitle">
+          Three birthday chapters celebrating Yeashuu with Priyotoma birthday quotes and our embedded memory photograph.
+        </p>
+      </div>
+
+      <div class="story-grid">
+        <article class="story-card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1000&q=80" alt="Yeashuu Birthday Chapter 01 glowing romantic light">
+            <span class="card-badge">YEASHUU CHAPTER 01 • MY PRIYOTOMA SKY</span>
+          </div>
+          <div class="card-content">
+            <div>
+              <h3 class="card-heading">The Day My Sky Found Yeashuu</h3>
+              <p class="card-desc">
+                Celebrating Yeashuu's birthday is celebrating the brightest light that turned my world into a peaceful, romantic home.
+              </p>
+            </div>
+            <blockquote class="card-lyric font-poetry">
+              "Happy Birthday Yeashuu — you are the full moon of my Priyotoma sky."
+            </blockquote>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1000&q=80" alt="Yeashuu Birthday Chapter 02 golden celebration glow">
+            <span class="card-badge">YEASHUU CHAPTER 02 • SWEETEST SMILE</span>
+          </div>
+          <div class="card-content">
+            <div>
+              <h3 class="card-heading">Every Smile Of Yeashuu Is Magic</h3>
+              <p class="card-desc">
+                Your smile is my favorite gift on every birthday, Yeashuu. May this new year fill your days with laughter and calm.
+              </p>
+            </div>
+            <blockquote class="card-lyric font-poetry">
+              "Every smile of yours, Yeashuu, makes my heart overflow with love."
+            </blockquote>
+          </div>
+        </article>
+
+        <article class="story-card">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1000&q=80" alt="Yeashuu Birthday Chapter 03 forever love lights">
+            <span class="card-badge">YEASHUU CHAPTER 03 • ALWAYS &amp; FOREVER</span>
+          </div>
+          <div class="card-content">
+            <div>
+              <h3 class="card-heading">Walking Every Milestone With Yeashuu</h3>
+              <p class="card-desc">
+                From this birthday into every year ahead, Yeashuu, I promise to stand beside you and cherish you endlessly.
+              </p>
+            </div>
+            <blockquote class="card-lyric font-poetry">
+              "From deep within my heart, Yeashuu, you are forever my Priyotoma."
+            </blockquote>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Birthday Letter + Priyotoma Music Video -->
+    <section id="letter-section" class="bday-section">
+      <div class="section-top">
+        <span class="section-eyebrow">Birthday Letter &amp; Song</span>
+        <h2 class="section-heading">A Birthday Letter For Yeashuu</h2>
+        <p class="section-subtitle">
+          Written for Yeashuu alongside our song <strong>Priyotoma</strong> by Arfin Rumey &amp; Porshi.
+        </p>
+      </div>
+
+      <div class="letter-song-grid">
+        <div class="glass-box bday-letter">
+          <h3 class="card-heading font-royal" style="color: var(--gold); margin-bottom: 14px;">Happy Birthday, Dearest Yeashuu,</h3>
+          <p>
+            Happy Birthday, Yeashuu — my loving wifey, my comfort, and my forever Priyotoma. Having you in my life is the sweetest blessing I could ever wish for.
+          </p>
+          <p>
+            I crafted this animated birthday page for Yeashuu with glowing lights, birthday candles, popping Y-E-A-S-H balloons, rising letters, and <strong>Priyotoma</strong> ready to play with full sound.
+          </p>
+          <p>
+            May this birthday bring Yeashuu radiant health, deep happiness, and every dream your heart holds dear.
+          </p>
+          <div class="sign-off">Forever Loving You — Happy Birthday, Yeashuu! 🎂💖</div>
+        </div>
+
+        <div class="glass-box">
+          <h3 class="card-heading" style="color: var(--gold); margin-bottom: 4px;">Priyotoma (Music Video)</h3>
+          <p class="card-desc" style="margin-bottom: 12px;">Arfin Rumey &amp; Porshi</p>
+          <div class="video-box">
+            <div id="ytPlayerContainer"></div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+            <button class="btn cta" type="button" onclick="unmuteAndPlay()">🔊 Unmute &amp; Play Song</button>
+            <button class="btn" type="button" onclick="togglePlayPause()">⏯ Play / Pause</button>
+          </div>
+          <div class="audio-tip">
+            <strong>Audio Playback:</strong> The player starts cleanly and automatically unmutes and plays with sound on your first tap anywhere or when you click <strong>Unmute &amp; Play Song</strong>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Birthday Wish Generator -->
+    <section class="wish-generator">
+      <h2 class="section-heading font-royal" style="color: var(--gold);">Tap For Another Birthday Wish For Yeashuu</h2>
+      <p class="section-subtitle">
+        Click to cycle through sweet birthday wishes for Yeashuu and send floating hearts across the screen.
+      </p>
+      <div style="margin-top: 18px;">
+        <button class="btn cta" type="button" onclick="cycleBirthdayWish()">
+          <span>🎁</span>
+          <span>Reveal Birthday Wish</span>
+        </button>
+      </div>
+      <div id="wishResult" class="wish-result">
+        Happy Birthday, Yeashuu — May Your Special Day Shine Brighter Than The Stars! 🌟💖
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // --- YouTube IFrame API Player for Priyotoma (Q9o183pnOs8) ---
+    const VIDEO_ID = "Q9o183pnOs8";
+    let ytPlayer = null;
+    let ytReady = false;
+
+    const ytScriptTag = document.createElement("script");
+    ytScriptTag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(ytScriptTag);
+
+    window.onYouTubeIframeAPIReady = function () {
+      ytPlayer = new YT.Player("ytPlayerContainer", {
+        height: "100%",
+        width: "100%",
+        videoId: VIDEO_ID,
+        playerVars: {
+          autoplay: 1,
+          mute: 1,
+          rel: 0,
+          playsinline: 1
+        },
+        events: {
+          onReady: function (event) {
+            ytReady = true;
+            event.target.playVideo();
+            syncTrackUI(true, true);
+          },
+          onStateChange: function (event) {
+            if (event.data === YT.PlayerState.PLAYING) {
+              const mutedNow = ytPlayer && typeof ytPlayer.isMuted === "function" && ytPlayer.isMuted();
+              syncTrackUI(true, mutedNow);
+            } else if (event.data === YT.PlayerState.PAUSED || event.data === YT.PlayerState.ENDED) {
+              syncTrackUI(false, false);
+            }
+          }
+        }
+      });
+    };
+
+    function syncTrackUI(playing, muted = false) {
+      const wave = document.getElementById("waveBars");
+      const icon = document.getElementById("audioIcon");
+      const text = document.getElementById("audioText");
+      const label = document.getElementById("trackLabel");
+
+      if (playing && !muted) {
+        wave.classList.add("active");
+        icon.textContent = "🔊";
+        text.textContent = "Playing With Sound";
+        label.textContent = "Playing Audio: Priyotoma — Arfin Rumey & Porshi";
+      } else if (playing && muted) {
+        wave.classList.remove("active");
+        icon.textContent = "🔊";
+        text.textContent = "Unmute & Play Song";
+        label.textContent = "Tap Anywhere or Unmute: Priyotoma";
+      } else {
+        wave.classList.remove("active");
+        icon.textContent = "▶";
+        text.textContent = "Unmute & Play Song";
+        label.textContent = "Paused: Priyotoma — Arfin Rumey & Porshi";
+      }
+    }
+
+    function unmuteAndPlay() {
+      if (ytReady && ytPlayer) {
+        ytPlayer.unMute();
+        ytPlayer.setVolume(100);
+        ytPlayer.playVideo();
+        syncTrackUI(true, false);
+      } else {
+        syncTrackUI(true, false);
+      }
+    }
+
+    function togglePlayPause() {
+      if (!ytReady || !ytPlayer) return;
+      const state = ytPlayer.getPlayerState();
+      if (state === YT.PlayerState.PLAYING && !ytPlayer.isMuted()) {
+        ytPlayer.pauseVideo();
+        syncTrackUI(false, false);
+      } else {
+        unmuteAndPlay();
+      }
+    }
+
+    function startForYeashuu() {
+      unmuteAndPlay();
+      spawnSkyHearts(28);
+      document.getElementById("cake-section").scrollIntoView({ behavior: "smooth" });
+    }
+
+    // Automatically unmute and play on the user's first tap/click anywhere
+    document.addEventListener("pointerdown", function unlockAudioOnFirstTap() {
+      if (ytReady && ytPlayer) {
+        ytPlayer.unMute();
+        ytPlayer.setVolume(100);
+        ytPlayer.playVideo();
+        syncTrackUI(true, false);
+      }
+      document.removeEventListener("pointerdown", unlockAudioOnFirstTap);
+    }, { once: true });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      spawnSkyHearts(16);
+    });
+
+    // --- Interactive Birthday Cake Candles ---
+    function blowCandles() {
+      document.querySelectorAll(".candle").forEach((c) => c.classList.add("blown"));
+      document.getElementById("wishBannerMsg").textContent =
+        "Birthday Wish Sent To The Stars! Happy Birthday, Yeashuu! 🎂🎉💖";
+      spawnSkyHearts(24);
+    }
+
+    function relightCandles() {
+      document.querySelectorAll(".candle").forEach((c) => c.classList.remove("blown"));
+      document.getElementById("wishBannerMsg").textContent =
+        "Candles lit again! Make another wish for Yeashuu! ✨";
+    }
+
+    // --- Balloon Burst Section (Y-E-A-S-H) ---
+    const yeashuuBalloons = [
+      { char: "Y", title: "Yeashuu, My Heart", sub: "Happy Birthday to my beloved wifey", grad: "linear-gradient(145deg, #ff477e, #c9184a)" },
+      { char: "E", title: "Endless Joy", sub: "Wishing Yeashuu smiles all year long", grad: "linear-gradient(145deg, #ffd166, #f77f00)" },
+      { char: "A", title: "Always Yours", sub: "Today, tomorrow & forever with Yeashuu", grad: "linear-gradient(145deg, #ff758f, #b5179e)" },
+      { char: "S", title: "Sweetest Soul", sub: "Yeashuu lights up my whole world", grad: "linear-gradient(145deg, #c77dff, #7209b7)" },
+      { char: "H", title: "Happy Birthday", sub: "Celebrating Yeashuu on her special day", grad: "linear-gradient(145deg, #ff85a1, #d6285a)" }
+    ];
+
+    let poppedIndices = new Set();
+
+    function drawBalloons() {
+      const row = document.getElementById("balloonRow");
+      row.innerHTML = "";
+
+      yeashuuBalloons.forEach((b, i) => {
+        const slot = document.createElement("div");
+        slot.className = "b-slot";
+        slot.id = `b-slot-${i}`;
+
+        if (poppedIndices.has(i)) {
+          slot.innerHTML = `
+            <div class="b-revealed">
+              <div class="rev-char">${b.char}</div>
+              <div class="rev-title">${b.title}</div>
+              <div class="rev-sub">${b.sub}</div>
+            </div>
+          `;
+        } else {
+          slot.innerHTML = `
+            <button class="b-trigger" type="button" aria-label="Pop balloon ${b.char}" onclick="burstBalloon(${i}, this)">
+              <div class="b-shell" style="background: ${b.grad};">
+                <span class="b-gloss"></span>
+                <span class="b-tag">POP "${b.char}"</span>
+              </div>
+              <div class="b-cord"></div>
+            </button>
+          `;
+        }
+        row.appendChild(slot);
+      });
+
+      document.getElementById("balloonCounter").textContent = `Balloons Popped: ${poppedIndices.size} / ${yeashuuBalloons.length}`;
+    }
+
+    function launchSparks(container, x, y) {
+      const palette = ["#ff477e", "#ffd166", "#ffe5ec", "#c77dff", "#fff3b0"];
+      for (let i = 0; i < 18; i++) {
+        const p = document.createElement("span");
+        p.className = "pop-spark";
+        const angle = (Math.PI * 2 * i) / 18;
+        const dist = 48 + Math.random() * 54;
+        p.style.left = `${x}px`;
+        p.style.top = `${y}px`;
+        p.style.background = palette[i % palette.length];
+        p.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+        p.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
+        container.appendChild(p);
+        setTimeout(() => p.remove(), 800);
+      }
+    }
+
+    function burstBalloon(i, el) {
+      if (poppedIndices.has(i)) return;
+      const slot = document.getElementById(`b-slot-${i}`);
+      const rect = slot.getBoundingClientRect();
+      launchSparks(slot, rect.width / 2, 95);
+      spawnSkyHearts(6);
+
+      if (el) {
+        el.style.transform = "scale(1.25)";
+        el.style.opacity = "0";
+      }
+
+      setTimeout(() => {
+        poppedIndices.add(i);
+        drawBalloons();
+      }, 140);
+    }
+
+    function popNextOne() {
+      for (let i = 0; i < yeashuuBalloons.length; i++) {
+        if (!poppedIndices.has(i)) {
+          const btn = document.querySelector(`#b-slot-${i} .b-trigger`);
+          burstBalloon(i, btn);
+          return;
+        }
+      }
+    }
+
+    function inflateAll() {
+      poppedIndices.clear();
+      drawBalloons();
+    }
+
+    // --- Rising Alphabet Animation (A - Z + Rise "Y E A S H U U") ---
+    const alphaMeanings = {
+      A: ["Adorable Yeashuu", "Wishing Yeashuu a birthday full of sweet moments and endless smiles."],
+      B: ["Birthday Queen Yeashuu", "Today celebrates another wonderful year of Yeashuu's life."],
+      C: ["Celebration For Yeashuu", "Every birthday with Yeashuu is a reason to celebrate love."],
+      D: ["Dream Come True", "Having Yeashuu as my wifey feels like my sweetest dream come true."],
+      E: ["Endless Happiness", "May endless happiness follow Yeashuu every day this year."],
+      F: ["Forever With Yeashuu", "From this birthday to every birthday after, I am yours, Yeashuu."],
+      G: ["Golden Wishes", "Sending golden birthday wishes and warm hugs to Yeashuu."],
+      H: ["Happy Birthday Yeashuu", "Happy Birthday to Yeashuu, who holds my whole heart."],
+      I: ["Irreplaceable Yeashuu", "No one could ever take Yeashuu's place in my life."],
+      J: ["Joyful Heart", "May Yeashuu's heart stay light, peaceful, and full of joy."],
+      K: ["Kisses & Birthday Hugs", "Sending extra birthday love and warm hugs to Yeashuu."],
+      L: ["Love Of My Life", "Happy Birthday to the love of my life, Yeashuu."],
+      M: ["Magical Birthday", "Hope today feels like a magical fairy tale made for Yeashuu."],
+      N: ["New Chapter For Yeashuu", "Cheers to a bright, blessed new year ahead for Yeashuu."],
+      O: ["One & Only Yeashuu", "Out of the whole world, my heart chose only Yeashuu."],
+      P: ["Priyotoma Yeashuu", "Happy Birthday, Yeashuu — my moonlit Priyotoma."],
+      Q: ["Queen Yeashuu", "Long live Queen Yeashuu on her special birthday."],
+      R: ["Radiant Glow", "May Yeashuu's beauty, grace, and smile shine brighter than ever."],
+      S: ["Sweetest Wifey", "Yeashuu's gentle heart makes every day feel complete."],
+      T: ["Treasure Yeashuu", "Yeashuu is the greatest treasure I celebrate today."],
+      U: ["Unforgettable Day", "Every birthday moment we share with Yeashuu is unforgettable."],
+      V: ["Vibrant Year Ahead", "Wishing Yeashuu a vibrant, colorful, and lucky year ahead."],
+      W: ["Wifey Yeashuu", "Happy Birthday to my wonderful wifey Yeashuu who brightens my world."],
+      X: ["Extra Special Yeashuu", "Today is an extra special birthday for Yeashuu."],
+      Y: ["Yeashuu, My Forever Priyotoma", "Happy Birthday Yeashuu! You bring warmth, grace, and endless love into every single day."],
+      Z: ["Zenith Of Joy", "May Yeashuu reach the highest peak of happiness this year."]
+    };
+
+    let autoTimer = null;
+
+    function buildAlphaKeys() {
+      const wrap = document.getElementById("alphaKeys");
+      wrap.innerHTML = "";
+      Object.keys(alphaMeanings).forEach((ch) => {
+        const btn = document.createElement("button");
+        btn.className = "key-btn" + (ch === "Y" ? " selected" : "");
+        btn.type = "button";
+        btn.textContent = ch;
+        btn.onclick = () => riseLetter(ch, btn);
+        wrap.appendChild(btn);
+      });
+    }
+
+    function riseLetter(ch, btnEl = null) {
+      const data = alphaMeanings[ch] || ["Happy Birthday Yeashuu", "Wishing Yeashuu the happiest birthday ever."];
+      document.querySelectorAll(".key-btn").forEach((k) => k.classList.remove("selected"));
+      if (btnEl) {
+        btnEl.classList.add("selected");
+      } else {
+        const found = Array.from(document.querySelectorAll(".key-btn")).find((k) => k.textContent === ch);
+        if (found) found.classList.add("selected");
+      }
+
+      document.getElementById("riseDisplay").innerHTML = `
+        <div class="rise-big-letter">${ch}</div>
+        <div class="rise-word">${ch} — ${data[0]}</div>
+        <div class="rise-line">${data[1]}</div>
+      `;
+    }
+
+    function toggleAutoRise() {
+      const label = document.getElementById("autoRiseLabel");
+      if (autoTimer) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+        label.textContent = "Auto Rise Alphabets";
+        return;
+      }
+
+      const letters = Object.keys(alphaMeanings);
+      let idx = 0;
+      label.textContent = "Stop Auto Rise";
+      riseLetter(letters[idx]);
+      idx = (idx + 1) % letters.length;
+
+      autoTimer = setInterval(() => {
+        riseLetter(letters[idx]);
+        idx = (idx + 1) % letters.length;
+      }, 1450);
+    }
+
+    function riseYeashuuLetters() {
+      const seq = ["Y", "E", "A", "S", "H", "U", "U"];
+      seq.forEach((ch, idx) => {
+        setTimeout(() => {
+          riseLetter(ch);
+          spawnSkyHearts(4);
+        }, idx * 900);
+      });
+    }
+
+    // --- Floating Hearts & Birthday Wish Generator ---
+    function spawnSkyHearts(amount = 16) {
+      const icons = ["💖", "🎂", "🎈", "✨", "💕", "🌹"];
+      for (let i = 0; i < amount; i++) {
+        setTimeout(() => {
+          const el = document.createElement("div");
+          el.className = "sky-heart";
+          el.textContent = icons[Math.floor(Math.random() * icons.length)];
+          el.style.left = `${Math.random() * 96 + 2}vw`;
+          el.style.fontSize = `${16 + Math.random() * 20}px`;
+          const dur = 4.2 + Math.random() * 3.4;
+          el.style.animationDuration = `${dur}s`;
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), dur * 1000 + 200);
+        }, i * 85);
+      }
+    }
+
+    const yeashuuWishes = [
+      "Happy Birthday, Yeashuu — May Your Special Day Shine Brighter Than The Stars! 🌟💖",
+      "Wishing Yeashuu a birthday full of cake, laughter, sweet surprises, and all my love! 🎂💕",
+      "Every birthday with Yeashuu is a blessing — I love you endlessly, my Priyotoma! 💍✨",
+      "May this new year bring peace to Yeashuu's heart and a thousand reasons to smile! 🌸🎉"
+    ];
+    let wishPointer = 0;
+
+    function cycleBirthdayWish() {
+      wishPointer = (wishPointer + 1) % yeashuuWishes.length;
+      const target = document.getElementById("wishResult");
+      target.style.animation = "none";
+      void target.offsetWidth;
+      target.style.animation = "textRise 0.45s ease forwards";
+      target.textContent = yeashuuWishes[wishPointer];
+      spawnSkyHearts(12);
+    }
+
+    function celebrateYeashuu() {
+      spawnSkyHearts(26);
+      cycleBirthdayWish();
+    }
+
+    drawBalloons();
+    buildAlphaKeys();
+  </script>
+</body>
+</html>
